@@ -1,0 +1,202 @@
+/* ── Google Fonts ──────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base ──────────────────────────────────────────────────────────────────── */
+html, body {
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: #0a1020;
+}
+
+/* ── Brand logo — tech/geometric style ────────────────────────────────────── */
+.brand-logo {
+  font-family: ui-monospace, 'Cascadia Code', 'SF Mono', 'Fira Code', monospace;
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1;
+  background: linear-gradient(135deg, #f1f5f9 0%, #bae6fd 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  -webkit-font-smoothing: antialiased;
+}
+.brand-accent {
+  background: linear-gradient(135deg, #7dd3fc 0%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 0.18em;
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   BACKGROUND
+   ════════════════════════════════════════════════════════════════════════════ */
+
+@keyframes bgDrift {
+  0%   { background-position: 0% 0%;   }
+  50%  { background-position: 60% 50%; }
+  100% { background-position: 0% 0%;   }
+}
+
+.page-bg {
+  background:
+    radial-gradient(ellipse 70% 55% at 15% 10%,  rgba(40,70,160,0.14)  0%, transparent 65%),
+    radial-gradient(ellipse 55% 45% at 85% 15%,  rgba(80,50,160,0.11)  0%, transparent 60%),
+    radial-gradient(ellipse 60% 55% at 50% 85%,  rgba(15,70,140,0.10)  0%, transparent 65%),
+    radial-gradient(ellipse 45% 35% at 8%  72%,  rgba(0,110,140,0.07)  0%, transparent 55%),
+    linear-gradient(160deg, #0a1020 0%, #0d1230 30%, #100a28 55%, #0b1230 80%, #080f1e 100%);
+  background-size: 200% 200%;
+  animation: bgDrift 32s ease-in-out infinite;
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   HERO ENTRANCE (initial page load)
+   ════════════════════════════════════════════════════════════════════════════ */
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+.fade-up { animation: fadeUp 0.6s cubic-bezier(0.22,1,0.36,1) both; }
+.delay-1 { animation-delay: 0.06s; }
+.delay-2 { animation-delay: 0.12s; }
+.delay-3 { animation-delay: 0.19s; }
+.delay-4 { animation-delay: 0.27s; }
+.delay-5 { animation-delay: 0.35s; }
+
+/* ════════════════════════════════════════════════════════════════════════════
+   VIEW TRANSITIONS — Instant Route + Soft Content Reveal
+   No exit animations. View changes immediately on click.
+   Only the incoming content animates: opacity 0→1, translateY 8px→0.
+   ════════════════════════════════════════════════════════════════════════════ */
+
+@keyframes viewIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+
+.view-in      { animation: viewIn 0.22s ease-out both; }
+.view-in-back { animation: viewIn 0.22s ease-out both; }
+
+/* ════════════════════════════════════════════════════════════════════════════
+   SPOTLIGHT REVEAL — results area
+   ─────────────────────────────────────────────────────────────────────────
+   A soft radial spotlight fades in behind the results list.
+   Implemented as a ::before pseudo-element on .results-spotlight so it
+   never triggers layout — only opacity is animated.
+
+   Card stagger: rank 1 at 0ms, rank 2 at 70ms, rank 3 at 140ms.
+   Each card slides up 8px and fades in. Short, clean, professional.
+   ════════════════════════════════════════════════════════════════════════════ */
+
+@keyframes spotlightFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+
+/* Wrapper that holds the spotlight pseudo-element */
+.results-spotlight {
+  position: relative;
+}
+.results-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: -40px -60px;
+  background: radial-gradient(
+    ellipse 70% 55% at 50% 30%,
+    rgba(80, 120, 220, 0.09) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 0;
+  animation: spotlightFade 0.35s ease-out both;
+}
+.results-spotlight > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Card reveal — used by ResourceCard via revealDelay prop */
+.card-reveal {
+  animation: cardIn 0.28s ease-out both;
+}
+
+/* Back button entrance */
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: translateX(0);    }
+}
+
+.back-btn-in { animation: fadeInLeft 0.22s ease-out both 0.05s; }
+
+/* ════════════════════════════════════════════════════════════════════════════
+   NEURON BACKGROUND
+   ════════════════════════════════════════════════════════════════════════════ */
+
+@keyframes svgDrift {
+  0%   { transform: translate(0px,  0px); }
+  25%  { transform: translate(6px, -4px); }
+  50%  { transform: translate(-4px, 8px); }
+  75%  { transform: translate(5px,  3px); }
+  100% { transform: translate(0px,  0px); }
+}
+
+@keyframes lineShimmer {
+  0%, 100% { opacity: 0.12; }
+  50%       { opacity: 0.32; }
+}
+
+@keyframes dotPulse {
+  0%, 100% { opacity: 0.45; }
+  50%       { opacity: 0.85; }
+}
+
+@keyframes lineFlow {
+  0%   { stroke-dashoffset: 300; opacity: 0;  }
+  8%   { opacity: 0.8;                         }
+  92%  { opacity: 0.8;                         }
+  100% { stroke-dashoffset: 0;   opacity: 0;  }
+}
+
+@keyframes orbBreathe {
+  0%, 100% { opacity: 0.25; transform: scale(1);    }
+  50%       { opacity: 0.45; transform: scale(1.06); }
+}
+
+.neuron-svg  { animation: svgDrift    40s ease-in-out infinite; }
+.n-line      { animation: lineShimmer  6s ease-in-out infinite; }
+.n-dot       { animation: dotPulse     4s ease-in-out infinite; }
+.n-flow      { animation: lineFlow     5s ease-in-out infinite; }
+.orb-breathe { animation: orbBreathe  10s ease-in-out infinite; }
+
+/* ════════════════════════════════════════════════════════════════════════════
+   REDUCED MOTION
+   ════════════════════════════════════════════════════════════════════════════ */
+
+@media (prefers-reduced-motion: reduce) {
+  .page-bg, .fade-up,
+  .view-in, .view-in-back,
+  .card-reveal, .back-btn-in,
+  .results-spotlight::before,
+  .orb-breathe, .neuron-svg, .n-line, .n-dot, .n-flow {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .page-bg { background-position: 0% 0%; }
+}
